@@ -44,22 +44,17 @@ namespace WindowsFormsApp1
 
             Customer loginPerson = new Customer(EnteredUsername, EnteredPassword);
 
-            int customerID = loginPerson.Login();
+            loginPerson = loginPerson.Login();
 
-            if(customerID != -10)
+            if(loginPerson != null)
             {
                 Main_window main_Window = Main_window.GetInstance();
 
-                
+                this.Close();
+                main_Window.Log_In(loginPerson);
                 Popup_window_ok popup = new Popup_window_ok("Logged sucessfully");
-
-               
                 popup.OpenPopup();
-                if(popup.DialogResult == DialogResult.OK)
-                {
-                    this.Close();
-                    main_Window.Log_In(customerID);
-                }
+                
 
                 
             }

@@ -48,13 +48,17 @@ namespace WindowsFormsApp1
 
             if(customerID != -10)
             {
+                Main_window main_Window = Main_window.GetInstance();
 
+                
                 Popup_window_ok popup = new Popup_window_ok("Logged sucessfully");
+
+               
                 popup.OpenPopup();
                 if(popup.DialogResult == DialogResult.OK)
                 {
                     this.Close();
-                    Main_window.GetInstance().Log_In(customerID);
+                    main_Window.Log_In(customerID);
                 }
 
                 
